@@ -72,4 +72,10 @@ document.querySelectorAll('section').forEach(s=>{let k=0;s.querySelectorAll('li'
 $('#none').hidden=n>0;$('#none').textContent=f&&!favs.length?'Todavía no marcaste favoritos. Tocá la estrella de un recurso.':'No hay nada con esa búsqueda.'};
 $('#q').oninput=go;$('#fav').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');go()};
 $('#m').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const i=b.dataset.f,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!=i);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);try{localStorage.setItem('mipiano',JSON.stringify(favs))}catch(e){}go()};
-}</script></body></html>
+}</script><style>#fb{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;border:2px solid var(--sky);background:var(--wine);color:var(--ink);font:600 13px system-ui;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.5);user-select:none}#fb:active{cursor:grabbing}</style><button id="fb" title="Feedback a Claude (se puede mover)" aria-label="Abrir chat con Claude para dar feedback">Claude</button><script>(function(){var b=document.getElementById('fb'),K='mp-fb-pos',sx,sy,ox,oy,mv=false,dn=false;
+try{var q=JSON.parse(localStorage.getItem(K));if(q){b.style.left=q.x+'px';b.style.top=q.y+'px';b.style.right='auto';b.style.bottom='auto'}}catch(e){}
+function cl(x,y){return[Math.max(0,Math.min(innerWidth-b.offsetWidth,x)),Math.max(0,Math.min(innerHeight-b.offsetHeight,y))]}
+b.addEventListener('pointerdown',function(e){dn=true;mv=false;sx=e.clientX;sy=e.clientY;var r=b.getBoundingClientRect();ox=r.left;oy=r.top;b.setPointerCapture(e.pointerId)});
+b.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;mv=true;var c=cl(ox+dx,oy+dy);b.style.left=c[0]+'px';b.style.top=c[1]+'px';b.style.right='auto';b.style.bottom='auto'});
+b.addEventListener('pointerup',function(){if(!dn)return;dn=false;if(mv){var r=b.getBoundingClientRect();try{localStorage.setItem(K,JSON.stringify({x:r.left,y:r.top}))}catch(e){}}else{window.open('https://claude.ai/new?q='+encodeURIComponent('Feedback sobre mi web Mi piano (https://mi-piano-alpha.vercel.app): '),'_blank')}});
+})();</script></body></html>
